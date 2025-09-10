@@ -6,8 +6,7 @@ class X:
         return "X"
 
     def evaluate(self, x_value):
-        # TODO: Implement evaluation for variable X
-        # Should return an Int object with the given x_value
+        return Int(x_value)
         pass
 
     def simplify(self):
@@ -25,7 +24,7 @@ class Int:
 
     def evaluate(self, x_value):
         # TODO: Implement evaluation for integer constant
-        # Should return an Int object with the stored integer value
+        return Int(self.i)
         pass
 
     def simplify(self):
@@ -45,6 +44,7 @@ class Add:
     def evaluate(self, x_value):
         # TODO: Implement evaluation for addition
         # Should evaluate both operands and return their sum
+        return
         pass
 
     def simplify(self):
@@ -89,11 +89,22 @@ class Sub:
         # TODO: Implement string representation for subtraction
         # Should handle parentheses similar to Mul class
         # Hint: Look at how Mul class handles parentheses
+        if isinstance(self.p1, Add):
+            if isinstance(self.p2, Add):
+                return "( " + repr(self.p1) + " ) - ( " + repr(self.p2) + " )"
+            return "( " + repr(self.p1) + " ) - " + repr(self.p2)
+        if isinstance(self.p2, Add):
+            return repr(self.p1) + " - ( " + repr(self.p2) + " )"
+        return repr(self.p1) + " - " + repr(self.p2)
         pass
 
     def evaluate(self, x_value):
         # TODO: Implement evaluation for subtraction
-        # Should return the difference of the two operands
+        v1 = self.p1.evaluate()
+        v2 = self.p2.evaluate()
+        return Int(v1.i - v2.i)
+
+
         pass
 
     def simplify(self):
@@ -112,11 +123,28 @@ class Div:
         # TODO: Implement string representation for division
         # Should handle parentheses similar to Mul class
         # Hint: Look at how Mul class handles parentheses
+        if isinstance(self.p1, Add):
+            if isinstance(self.p2, Add):
+                return "( " + repr(self.p1) + " ) / ( " + repr(self.p2) + " )"
+            return "( " + repr(self.p1) + " ) / " + repr(self.p2)
+        if isinstance(self.p2, Add):
+            return repr(self.p1) + " / ( " + repr(self.p2) + " )"
+        if isinstance(self.p1, Sub):
+            if isinstance(self.p2, Sub):
+                return "( " + repr(self.p1) + " ) / ( " + repr(self.p2) + " )"
+            return "( " + repr(self.p1) + " ) / " + repr(self.p2)
+        if isinstance(self.p2, Sub):
+            return repr(self.p1) + " / ( " + repr(self.p2) + " )"
+        return repr(self.p1) + " / " + repr(self.p2)
         pass
 
     def evaluate(self, x_value):
         # TODO: Implement evaluation for division
         # Should return the quotient of the two operands (use integer division //)
+        v1 = self.p1.evaluate()
+        v2 = self.p2.evaluate()
+        return(Int(v1 // v2))
+
         pass
 
     def simplify(self):
