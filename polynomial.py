@@ -44,7 +44,9 @@ class Add:
     def evaluate(self, x_value):
         # TODO: Implement evaluation for addition
         # Should evaluate both operands and return their sum
-        return
+        v1 = self.p1.evaluate(x_value)
+        v2 = self.p2.evaluate(x_value)
+        return Int(v1.i + v2.i)
         pass
 
     def simplify(self):
@@ -71,6 +73,9 @@ class Mul:
     def evaluate(self, x_value):
         # TODO: Implement evaluation for multiplication
         # Should evaluate both operands and return their product
+        v1 = self.p1.evaluate(x_value)
+        v2 = self.p2.evaluate(x_value)
+        return Int(v1.i * v2.i)
         pass
 
     def simplify(self):
@@ -100,8 +105,8 @@ class Sub:
 
     def evaluate(self, x_value):
         # TODO: Implement evaluation for subtraction
-        v1 = self.p1.evaluate()
-        v2 = self.p2.evaluate()
+        v1 = self.p1.evaluate(x_value)
+        v2 = self.p2.evaluate(x_value)
         return Int(v1.i - v2.i)
 
 
@@ -141,9 +146,9 @@ class Div:
     def evaluate(self, x_value):
         # TODO: Implement evaluation for division
         # Should return the quotient of the two operands (use integer division //)
-        v1 = self.p1.evaluate()
-        v2 = self.p2.evaluate()
-        return(Int(v1 // v2))
+        v1 = self.p1.evaluate(x_value)
+        v2 = self.p2.evaluate(x_value)
+        return(Int(v1.i // v2.i))
 
         pass
 
